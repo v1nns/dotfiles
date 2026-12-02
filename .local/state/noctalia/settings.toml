@@ -112,7 +112,7 @@ widget_spacing = 5
     enabled = true
     fill = "surface_variant"
     id = "g5"
-    members = [ "notifications", "caffeine", "tray" ]
+    members = [ "notifications", "clipboard", "caffeine", "bluetooth", "tray" ]
     opacity = 0.75
     padding = 3.0
     radius = 3.0
@@ -267,6 +267,10 @@ gpu_poll_seconds = 5
 
 [theme]
 builtin = "Tokyo-Night"
+community_palette = "Tokyo Night Moon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-content"
 
 [weather]
 refresh_minutes = 15
@@ -282,6 +286,9 @@ enabled = true
 icon_color = "primary"
 stat = "gpu_usage"
 type = "sysmon"
+
+[widget.battery]
+enabled = true
 
 [widget.clock]
 capsule = true
