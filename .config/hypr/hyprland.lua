@@ -119,7 +119,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("kitty --title dropdown-terminal -e zsh -o 'ignoreeof'")
   -- Wait for PipeWire, then respawn spectrum whenever it exits so the window survives Ctrl-C
   hl.exec_cmd(
-    "kitty --title dropdown-player -e zsh -c 'trap : INT; until wpctl inspect @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1; do sleep 0.5; done; while true; do spectrum; sleep 0.5; done'"
+    "kitty --title dropdown-player -e zsh -c 'trap : INT; until wpctl inspect @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1; do sleep 0.5; done; while true; do spectrum -v; sleep 0.5; done'"
   )
 end)
 
@@ -685,6 +685,8 @@ hl.bind(main_mod .. " + O", function()
   rename_workspace("notes")
   hl.dispatch(hl.dsp.exec_cmd("obsidian"))
 end)
+hl.bind(main_mod .. " + Escape", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
+hl.bind(main_mod .. " + SHIFT + Escape", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(main_mod .. " + left", hl.dsp.focus({ direction = "l" }))
