@@ -834,14 +834,15 @@ hl.bind(main_mod .. " + W", function()
   work_mode(hl)
 end)
 
--- NVR cameras (password comes from the keyring)
+-- NVR cameras (password comes from the keyring; URL is fed through a pipe so it stays out of mpv's argv/ps)
 local function nvr_view(channel)
   return hl.dsp.exec_cmd(
-    "mpv --profile=low-latency --hwdec=auto --rtsp-transport=tcp --title=camera-"
+    "zsh -c 'mpv --profile=low-latency --hwdec=auto --rtsp-transport=tcp --title=camera-"
       .. channel
-      .. ' "rtsp://admin:$(secret-tool lookup service nvr user admin)@nvr.home:554/ch'
+      .. ' --playlist=<(printf "rtsp://admin:%s@nvr.home:554/ch'
       .. channel
-      .. '/main/av_stream"'
+      .. '/main/av_stream\\n" "$(secret-tool lookup service nvr user admin)")'
+      .. "'"
   )
 end
 hl.bind(main_mod .. " + ALT + F1", nvr_view(1))
