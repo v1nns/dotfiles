@@ -433,6 +433,15 @@ hl.window_rule({
   center = true,
 })
 
+-- Portal file pickers: GTK restores its last saved size, which can overflow the monitor
+hl.window_rule({
+  name = "portal-file-picker",
+  match = { class = "^(xdg-desktop-portal-gtk)$" },
+  float = true,
+  size = { "monitor_w * 0.6", "monitor_h * 0.7" },
+  center = true,
+})
+
 -- RTSP streams from mpv
 hl.window_rule({
   name = "camera",
