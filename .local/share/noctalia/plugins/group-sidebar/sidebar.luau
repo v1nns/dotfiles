@@ -15,7 +15,7 @@ local function render(tabs)
     end
     table.insert(children, ui.label({
       text = tab.title,
-      fontSize = 12,
+      fontSize = 13,
       maxLines = 1,
       maxWidth = 144,
       color = tab.active and "on_primary" or "on_surface",
