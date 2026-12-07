@@ -25,6 +25,22 @@ local running = false
 local pending = false
 local shownOutput = nil
 
+-- "user@host:~/projects/foo" -> "foo"; "Page — Mozilla Firefox" (class "firefox") -> "Page".
+local function shortTitle(title, class)
+  local path = string.match(title, "^[^%s@]+@[^%s:]+:%s*(.+)$")
+  if path then
+    return string.match(path, "([^/]+)/?$") or path
+  end
+  local classWord = string.lower(string.match(class, "^%a+") or "")
+  for _, separator in ipairs({ " — ", " %- " }) do
+    local page, app = string.match(title, "^(.+)" .. separator .. "(.-)$")
+    if page and classWord ~= "" and string.find(string.lower(app), classWord, 1, true) then
+      return page
+    end
+  end
+  return title
+end
+
 local function hide()
   noctalia.state.set("tabs", {})
   noctalia.layer.hide(SIDEBAR)
@@ -50,9 +66,12 @@ local function apply(result)
   for _, address in active.grouped do
     local client = byAddress[address]
     if client then
+      local title = client.title ~= "" and client.title or client.class
       table.insert(tabs, {
         address = address,
-        title = client.title ~= "" and client.title or client.class,
+        title = shortTitle(title, client.class),
+        fullTitle = title,
+        class = client.class,
         active = address == active.address,
       })
     end

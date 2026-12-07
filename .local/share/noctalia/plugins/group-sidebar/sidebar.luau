@@ -8,24 +8,31 @@ end
 local function render(tabs)
   local rows = {}
   for _, tab in tabs or {} do
+    local children = {}
+    local icon = noctalia.appIconPath(tab.class, 16)
+    if icon then
+      table.insert(children, ui.image({ path = icon, width = 16, height = 16 }))
+    end
+    table.insert(children, ui.label({
+      text = tab.title,
+      maxLines = 1,
+      maxWidth = 144,
+      color = tab.active and "on_primary" or "on_surface",
+      fontWeight = tab.active and "bold" or "normal",
+    }))
     table.insert(rows, ui.row({
       key = tab.address,
       paddingH = 10,
       paddingV = 6,
+      gap = 8,
+      align = "center",
       radius = 6,
       fill = tab.active and "primary" or "surface_container_high",
+      tooltip = tab.fullTitle,
       onClick = function()
         focus(tab.address)
       end,
-    }, {
-      ui.label({
-        text = tab.title,
-        maxLines = 1,
-        maxWidth = 168,
-        color = tab.active and "on_primary" or "on_surface",
-        fontWeight = tab.active and "bold" or "normal",
-      }),
-    }))
+    }, children))
   end
   layer.render(ui.column({ fill = "surface", padding = 6, gap = 4, flexGrow = 1 }, rows))
 end
