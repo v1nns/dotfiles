@@ -35,7 +35,10 @@ local function render(tabs)
       end,
     }, children))
   end
-  layer.render(ui.column({ fill = "surface", padding = 6, gap = 4, flexGrow = 1 }, rows))
+  layer.render(ui.row({ fill = "surface", flexGrow = 1 }, {
+    ui.column({ padding = 6, gap = 4, flexGrow = 1 }, rows),
+    ui.box({ width = 1, fill = "outline_variant" }),
+  }))
 end
 
 noctalia.state.watch("tabs", render)
