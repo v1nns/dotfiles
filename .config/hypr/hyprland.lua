@@ -305,6 +305,8 @@ hl.config({
   group = {
     -- indicator and border colors come from the Noctalia theme
     groupbar = {
+      -- replaced by the vinicius/group-sidebar Noctalia plugin
+      enabled = false,
       font_family = "JetBrainsMono NF",
       font_size = 12,
       font_weight_active = "bold",

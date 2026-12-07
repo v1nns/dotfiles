@@ -1,0 +1,18 @@
+id          = "vinicius/group-sidebar"
+name        = "Group Sidebar"
+version     = "1.0.0"
+plugin_api  = 54
+author      = "vinicius"
+description = "Shows the focused Hyprland group's tabs in a sidebar instead of the groupbar."
+
+[[service]]
+id    = "tracker"
+entry = "service.luau"
+
+[[layer]]
+id             = "sidebar"
+entry          = "sidebar.luau"
+layer          = "top"
+anchors        = ["top", "bottom", "left"]
+width          = 200
+exclusive_zone = "auto"
