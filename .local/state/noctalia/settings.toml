@@ -259,7 +259,11 @@ settings_show_advanced = true
 telemetry_enabled = false
 
     [shell.launcher]
-    session_search = true
+    category_icons_only = true
+    layout = "simple"
+
+        [shell.launcher.providers.session]
+        global = true
 
     [shell.mpris]
     blacklist = [ "brave" ]
