@@ -462,6 +462,14 @@ hl.window_rule({
   fullscreen_state = "1 2",
 })
 
+-- Path of Exile 2 asks for fullscreen in borderless mode; ignore it so the game tiles
+hl.window_rule({
+  name = "poe2-windowed",
+  match = { class = "^(steam_app_2694490)$" },
+  suppress_event = "fullscreen maximize fullscreenoutput",
+  monitor = primary,
+})
+
 -- Brave extension popouts (class is brave-<extension-id>-<profile>)
 hl.window_rule({
   name = "brave-extension-popout",
