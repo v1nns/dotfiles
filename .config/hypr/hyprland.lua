@@ -467,6 +467,7 @@ hl.window_rule({
   name = "poe2-windowed",
   match = { class = "^(steam_app_2694490)$" },
   suppress_event = "fullscreen maximize fullscreenoutput",
+  tile = true,
   monitor = primary,
 })
 
