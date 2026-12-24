@@ -35,6 +35,7 @@ pacman_default=('base-devel' # Basic tools to build packages
   'tokei'     # Count total lines of code
   'termdown'  # Timer
   'feh'       # Image viewer
+  'imv'       # Image viewer (used by yazi)
 
   # z-shell
   'zsh'

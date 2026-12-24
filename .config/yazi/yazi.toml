@@ -1,2 +1,13 @@
 [mgr]
 show_hidden = true
+
+[opener]
+# single image: browse its whole folder; multiple selected: only those
+imv = [
+  { run = "imv-dir %s", orphan = true, desc = "imv", for = "linux" },
+]
+
+[open]
+prepend_rules = [
+  { mime = "image/*", use = ["imv", "open", "reveal"] },
+]
