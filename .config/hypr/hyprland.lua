@@ -154,6 +154,26 @@ hl.on("window.active", function(w)
   end, { timeout = 1, type = "oneshot" })
 end)
 
+-- Only the dropdowns may live in special workspaces: send any other window that opens in or is
+-- moved to one to the regular workspace behind it
+local function evict_from_special(w)
+  if w == nil or w.workspace == nil or not w.workspace.special or w.initial_title:match("^dropdown%-") then
+    return
+  end
+
+  -- Deferred for the same reason as the resize above
+  hl.timer(function()
+    local mon = w.monitor or hl.get_active_monitor()
+    if mon == nil or mon.active_workspace == nil then
+      return
+    end
+    hl.dispatch(hl.dsp.window.move({ workspace = mon.active_workspace.id, window = w }))
+  end, { timeout = 1, type = "oneshot" })
+end
+
+hl.on("window.open", evict_from_special)
+hl.on("window.move_to_workspace", evict_from_special)
+
 -- Map window class+title -> workspace name
 local class_names = {
   { class = "brave", name = "web" },
@@ -332,6 +352,8 @@ hl.config({
     key_press_enables_dpms = true,
     enable_swallow = true,
     swallow_regex = "^(kitty)$",
+    -- a swallowed dropdown would follow its child out of the special workspace
+    swallow_exception_regex = "^dropdown-.*$",
     initial_workspace_tracking = 0,
     on_focus_under_fullscreen = 2,
   },
