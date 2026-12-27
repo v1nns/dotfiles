@@ -877,9 +877,10 @@ hl.bind(main_mod .. " + W", function()
 end)
 
 -- NVR cameras (password comes from the keyring; URL is fed through a pipe so it stays out of mpv's argv/ps)
+-- CPU decoding and wlshm: with a game open the GPU runs out of VRAM and the window stays black
 local function nvr_view(channel)
   return hl.dsp.exec_cmd(
-    "zsh -c 'mpv --profile=low-latency --hwdec=auto --rtsp-transport=tcp --title=camera-"
+    "zsh -c 'mpv --profile=low-latency --hwdec=no --vo=wlshm --rtsp-transport=tcp --title=camera-"
       .. channel
       .. ' --playlist=<(printf "rtsp://admin:%s@nvr.home:554/ch'
       .. channel
