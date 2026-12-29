@@ -493,6 +493,16 @@ hl.window_rule({
   monitor = primary,
 })
 
+-- Exiled Exchange 2 overlay must float to be drawn above the tiled game
+hl.window_rule({
+  name = "exiled-exchange-2",
+  match = { class = "^(exiled-exchange-2)$" },
+  float = true,
+  border_size = 0,
+  no_shadow = true,
+  no_blur = true,
+})
+
 -- Brave extension popouts (class is brave-<extension-id>-<profile>)
 hl.window_rule({
   name = "brave-extension-popout",
