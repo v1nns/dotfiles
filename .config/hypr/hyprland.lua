@@ -154,6 +154,14 @@ hl.on("window.active", function(w)
   end, { timeout = 1, type = "oneshot" })
 end)
 
+-- Moving a grouped window drags its whole group along, so take it out of the group first
+local function move_alone(w, workspace)
+  if w.group ~= nil then
+    w.group:remove(w)
+  end
+  hl.dispatch(hl.dsp.window.move({ workspace = workspace, window = w, follow = false }))
+end
+
 -- Only the dropdowns may live in special workspaces: send any other window that opens in or is
 -- moved to one to the regular workspace behind it
 local function evict_from_special(w)
@@ -167,12 +175,28 @@ local function evict_from_special(w)
     if mon == nil or mon.active_workspace == nil then
       return
     end
-    hl.dispatch(hl.dsp.window.move({ workspace = mon.active_workspace.id, window = w }))
+    move_alone(w, mon.active_workspace.id)
   end, { timeout = 1, type = "oneshot" })
 end
 
 hl.on("window.open", evict_from_special)
 hl.on("window.move_to_workspace", evict_from_special)
+
+-- The reverse: send a dropdown that leaves its special workspace back to it, floating again
+local function return_dropdown(w)
+  local name = w ~= nil and w.initial_title:match("^dropdown%-(.+)$")
+  local home = ({ terminal = "special:dropdown", player = "special:player" })[name]
+  if home == nil or w.workspace == nil or w.workspace.name == home then
+    return
+  end
+
+  hl.timer(function()
+    move_alone(w, home)
+    hl.dispatch(hl.dsp.window.float({ action = "enable", window = w }))
+  end, { timeout = 1, type = "oneshot" })
+end
+
+hl.on("window.move_to_workspace", return_dropdown)
 
 -- Map window class+title -> workspace name
 local class_names = {
@@ -604,7 +628,7 @@ end
 -- has a custom name)
 local function move_to(target)
   local old_ws = hl.get_active_workspace()
-  if old_ws == nil then
+  if old_ws == nil or is_dropdown() then
     return
   end
 
@@ -628,7 +652,7 @@ end
 -- Move active window to the next empty workspace, carrying the name as above
 local function move_to_empty()
   local old_ws = hl.get_active_workspace()
-  if old_ws == nil then
+  if old_ws == nil or is_dropdown() then
     return
   end
 
