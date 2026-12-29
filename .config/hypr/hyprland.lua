@@ -155,11 +155,10 @@ hl.on("window.active", function(w)
 end)
 
 -- Moving a grouped window drags its whole group along, so take it out of the group first
-local function move_alone(w, workspace)
+local function leave_group(w)
   if w.group ~= nil then
     w.group:remove(w)
   end
-  hl.dispatch(hl.dsp.window.move({ workspace = workspace, window = w, follow = false }))
 end
 
 -- Only the dropdowns may live in special workspaces: send any other window that opens in or is
@@ -175,7 +174,8 @@ local function evict_from_special(w)
     if mon == nil or mon.active_workspace == nil then
       return
     end
-    move_alone(w, mon.active_workspace.id)
+    leave_group(w)
+    hl.dispatch(hl.dsp.window.move({ workspace = mon.active_workspace.id, window = w }))
   end, { timeout = 1, type = "oneshot" })
 end
 
@@ -191,7 +191,8 @@ local function return_dropdown(w)
   end
 
   hl.timer(function()
-    move_alone(w, home)
+    leave_group(w)
+    hl.dispatch(hl.dsp.window.move({ workspace = home, window = w, follow = false }))
     hl.dispatch(hl.dsp.window.float({ action = "enable", window = w }))
   end, { timeout = 1, type = "oneshot" })
 end
